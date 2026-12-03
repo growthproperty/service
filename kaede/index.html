@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>すまいポータル 楓｜NPO法人 高齢者住宅賃貸支援機構</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="mock-bar">これは <b>デモ（モック）</b> です。掲載内容・会社名はすべてサンプルで、実在の募集ではありません。</div>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4l4.2 8.3 4.4-2.1-1.4 6.6 7.3-1.6-4.3 5.6 5.8 2.6-6.4 3.3 3.6 5.3-7.3-.9.6 6.4-5.1-3.6-1.4 8.1-1.4-8.1-5.1 3.6.6-6.4-7.3.9 3.6-5.3L7 24.4l5.8-2.6-4.3-5.6 7.3 1.6-1.4-6.6 4.4 2.1z" fill="#b24a2e"/>
+          <path d="M23.3 30h1.4v14h-1.4z" fill="#8d3721"/>
+        </svg>
+        <span class="tx"><b>すまいポータル 楓</b><span>NPO法人 高齢者住宅賃貸支援機構</span></span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">お部屋をさがす</a>
+        <a href="index.html#for-company">物件を載せたい方へ</a>
+        <a href="index.html#about">楓について</a>
+        <a class="btn-login" id="hdr-login" href="login.html">管理会社ログイン</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <span class="eyebrow">NPO法人 楓 が運営する高齢者向け住まい情報</span>
+    <h1>年齢を理由に、あきらめないでください。</h1>
+    <p>高齢者の入居に前向きな管理会社・大家さんのお部屋だけを集めた、<br>NPO法人 楓（高齢者住宅賃貸支援機構）のポータルサイトです。</p>
+    <div class="stats">
+      <div><b id="total">-</b>件の募集中のお部屋</div>
+      <div><b>3</b>社の協力会社・オーナー</div>
+      <div><b>無料</b>でご相談いただけます</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters">
+      <div><label for="f-city">エリア</label><select id="f-city"><option value="">すべて</option></select></div>
+      <div><label for="f-rent">家賃の上限</label><select id="f-rent">
+        <option value="">指定なし</option><option value="60000">6万円以下</option><option value="80000">8万円以下</option>
+        <option value="100000">10万円以下</option><option value="150000">15万円以下</option><option value="300000">30万円以下</option></select></div>
+      <div><label for="f-layout">間取り</label><select id="f-layout">
+        <option value="">すべて</option><option value="1">1部屋（1R〜1LDK）</option><option value="2">2部屋以上</option><option value="3">3部屋以上</option></select></div>
+      <div><label for="f-walk">駅から徒歩</label><select id="f-walk">
+        <option value="">指定なし</option><option value="5">5分以内</option><option value="10">10分以内</option><option value="15">15分以内</option></select></div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-k="elderly">高齢の方 相談可</label>
+        <label class="chip"><input type="checkbox" data-k="watch">見守りサービス付き</label>
+        <label class="chip"><input type="checkbox" data-k="noguar">保証人なしでも相談可</label>
+        <label class="chip"><input type="checkbox" data-k="flat">段差なし</label>
+        <label class="chip"><input type="checkbox" data-k="ev">エレベーターあり</label>
+      </div>
+      <div class="reset"><button type="button" id="f-reset">条件をクリア</button></div>
+    </div>
+
+    <div class="result-bar">
+      <span>該当 <strong id="count">-</strong> 件</span>
+      <span><label for="f-sort" style="margin-right:6px">並び順</label>
+        <select id="f-sort" style="height:38px;border:1px solid var(--line);border-radius:8px;padding:0 8px">
+          <option value="new">新着順</option><option value="rent-asc">家賃が安い順</option><option value="rent-desc">家賃が高い順</option>
+        </select></span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <section class="twocol" id="for-company">
+      <div class="panel">
+        <h2>管理会社・大家さんへ　― 物件を載せる</h2>
+        <p>専用のアカウントを発行します。ログインして、お部屋の情報をご自身で登録・修正していただけます。掲載は無料です。</p>
+        <ul>
+          <li>物件名・住所・間取り・家賃などの基本情報を入力</li>
+          <li>写真は任意（なくても掲載できます）</li>
+          <li>募集が終わったらワンクリックで「募集終了」に</li>
+          <li>事務局が内容を確認してから公開します</li>
+        </ul>
+        <div class="act">
+          <a class="btn-login" href="login.html">ログインする</a>
+          <a class="btn-ghost" href="login.html#apply">アカウントを申し込む</a>
+        </div>
+      </div>
+      <div class="panel green">
+        <h2>入力がめんどうな方へ　― 丸投げ受付</h2>
+        <p>募集図面やメールの文面をそのまま送っていただければ、<b>事務局がかわりに入力して掲載</b>します。ログインも不要です。</p>
+        <ul>
+          <li>FAX・メール・この画面のフォームのどれでもOK</li>
+          <li>内容に不明な点があれば事務局からお電話します</li>
+          <li>掲載後、確認用のURLをお送りします</li>
+        </ul>
+        <div class="act">
+          <a class="btn-ghost" href="login.html#marunage" style="border-color:var(--green);color:var(--green)">物件情報を送る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="about" style="margin-bottom:56px">
+      <h2>NPO法人 楓（高齢者住宅賃貸支援機構）について</h2>
+      <p>高齢であることを理由に入居を断られてしまう方と、空室に悩む管理会社・大家さんをつなぐ活動をしています。
+         お部屋探しのご相談、見守りサービスのご案内、入居後の生活のご相談まで、無料でお受けしています。</p>
+      <p style="margin-top:10px;font-size:13px">
+        ご相談窓口：03-0000-0000（平日 9:00〜17:00）／ ご本人・ご家族・ケアマネジャー・地域包括支援センターの方からのご連絡も歓迎します。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <div><b>NPO法人 楓（高齢者住宅賃貸支援機構）</b><br>〒000-0000 東京都○○区○○ 0-0-0<br>TEL 03-0000-0000（平日 9:00〜17:00）</div>
+      <div>
+        <a href="index.html">お部屋をさがす</a>　/　
+        <a href="index.html#for-company">物件を載せたい方へ</a>　/　
+        <a href="login.html">管理会社ログイン</a><br>
+        <span style="font-size:11.5px">※本サイトはデモ（モック）です。</span>
+      </div>
+    </div>
+    <p class="copy">&copy; NPO Kaede. demo mockup.</p>
+  </footer>
+<script src="data/seed.js"></script>
+<script src="assets/app.js?v=1"></script>
+<script>initHeader();initList();</script>
+</body></html>

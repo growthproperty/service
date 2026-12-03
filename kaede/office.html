@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事務局画面｜すまいポータル 楓</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="mock-bar">これは <b>デモ（モック）</b> です。NPO法人 楓 事務局が使う画面のイメージです。</div>
+  <div class="admin-head">
+    <div class="inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.2 8.3 4.4-2.1-1.4 6.6 7.3-1.6-4.3 5.6 5.8 2.6-6.4 3.3 3.6 5.3-7.3-.9.6 6.4-5.1-3.6-1.4 8.1-1.4-8.1-5.1 3.6.6-6.4-7.3.9 3.6-5.3L7 24.4l5.8-2.6-4.3-5.6 7.3 1.6-1.4-6.6 4.4 2.1z" fill="#b24a2e"/><path d="M23.3 30h1.4v14h-1.4z" fill="#8d3721"/></svg>
+        <span class="tx"><b>すまいポータル 楓</b><span>事務局 管理画面</span></span>
+      </a>
+      <div class="right">
+        <div class="who" style="text-align:right"><b>NPO法人 楓 事務局</b><span>事務局アカウント</span></div>
+        <a class="btn-s sub" href="index.html" target="_blank">公開サイトを見る</a>
+        <button class="btn-s gray" onclick="Auth.logout();location.href='login.html'">ログアウト</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="kpis">
+      <div class="kpi"><span>公開中の物件</span><b id="k-pub">0</b></div>
+      <div class="kpi"><span>承認待ち</span><b id="k-pend">0</b></div>
+      <div class="kpi"><span>おまかせ依頼（未対応）</span><b id="k-req">0</b></div>
+      <div class="kpi"><span>登録会社・オーナー</span><b id="k-co">0</b></div>
+    </div>
+
+    <div class="tabs">
+      <button class="on" data-t="pend">承認待ち</button>
+      <button data-t="all">すべての物件</button>
+      <button data-t="req">おまかせ依頼</button>
+      <button data-t="co">アカウント管理</button>
+    </div>
+
+    <div class="tabpane on" id="t-pend">
+      <div class="inline-note">管理会社から申請された物件です。内容を確認して「公開する」を押すと、公開サイトに掲載されます。</div>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>物件名・号室</th><th>登録会社</th><th>所在地</th><th>家賃</th><th>高齢者</th><th>申請日</th><th></th></tr></thead>
+        <tbody id="pend-rows"></tbody></table></div>
+    </div>
+
+    <div class="tabpane" id="t-all">
+      <div class="toolbar">
+        <select id="flt" style="height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px">
+          <option value="">すべての状態</option><option value="published">公開中</option><option value="pending">承認待ち</option>
+          <option value="draft">下書き</option><option value="closed">募集終了</option></select>
+        <select id="fco" style="height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px"><option value="">すべての会社</option></select>
+        <input type="text" id="kw" placeholder="物件名で絞り込み" style="height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;min-width:200px">
+      </div>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>物件名・号室</th><th>登録会社</th><th>所在地</th><th>間取り</th><th>家賃</th><th>状態</th><th>更新日</th><th></th></tr></thead>
+        <tbody id="all-rows"></tbody></table></div>
+    </div>
+
+    <div class="tabpane" id="t-req">
+      <div class="inline-note">「入力はおまかせ」で送られてきた物件情報です。事務局が内容を見て登録し、「掲載済」に変更します。</div>
+      <div id="req-list"></div>
+    </div>
+
+    <div class="tabpane" id="t-co">
+      <div class="inline-note">管理会社・大家さんごとにログインIDを発行します。パスワードは発行時に自動生成し、お電話かメールでお伝えする想定です。</div>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>会社名・お名前</th><th>区分</th><th>ご担当</th><th>ご連絡先</th><th>ログインID</th><th>登録物件</th></tr></thead>
+        <tbody id="co-rows"></tbody></table></div>
+      <div class="form-actions">
+        <button class="btn-s" onclick="toast('モックのためID発行は行いません')">＋ 新しいアカウントを発行する</button>
+        <button class="btn-s danger" onclick="if(confirm('デモ用のデータを最初の状態に戻します。よろしいですか？')){Store.reset();location.href='login.html';}">デモデータを初期化</button>
+      </div>
+    </div>
+  </main>
+
+<script src="data/seed.js"></script>
+<script src="assets/app.js?v=1"></script>
+<script>
+const me = Auth.require();
+if(me && me.type!=="事務局") location.href="admin.html";
+const $ = i=>document.getElementById(i);
+function openTab(t){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.t===t));
+  document.querySelectorAll(".tabpane").forEach(p=>p.classList.toggle("on", p.id==="t-"+t));
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.t)));
+
+Store.companies().filter(c=>c.id!=="office").forEach(c=>$("fco").insertAdjacentHTML("beforeend",`<option value="${c.id}">${esc(c.name)}</option>`));
+
+function render(){
+  const all = Store.all();
+  $("k-pub").textContent = all.filter(p=>p.status==="published").length;
+  $("k-pend").textContent = all.filter(p=>p.status==="pending").length;
+  $("k-req").textContent = Store.requests().filter(r=>r.status!=="掲載済").length;
+  $("k-co").textContent = Store.companies().filter(c=>c.id!=="office").length;
+
+  const pend = all.filter(p=>p.status==="pending");
+  $("pend-rows").innerHTML = pend.length ? pend.map(p=>`<tr>
+    <td><span class="nm">${esc(p.building)}　${esc(p.room)}</span><div class="sm">${esc(p.layout)}・${p.area}㎡</div></td>
+    <td class="sm">${esc(Store.company(p.companyId).name)}</td>
+    <td class="sm">${esc(p.address)}</td>
+    <td>${yen(p.rent)}</td>
+    <td class="sm">${esc(p.elderly)}</td>
+    <td class="sm">${esc(p.updated)}</td>
+    <td class="act">
+      <a class="btn-s sub" href="property.html?id=${encodeURIComponent(p.id)}" target="_blank">内容を見る</a>
+      <button class="btn-s" onclick="setS('${p.id}','published')">公開する</button>
+      <button class="btn-s gray" onclick="setS('${p.id}','draft')">差し戻す</button>
+    </td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px">承認待ちの物件はありません。</td></tr>`;
+
+  const f=$("flt").value, co=$("fco").value, q=$("kw").value.trim();
+  const view = all.filter(p=>(!f||p.status===f)&&(!co||p.companyId===co)&&(!q||(p.building+p.room).includes(q)));
+  $("all-rows").innerHTML = view.length ? view.map(p=>`<tr>
+    <td><span class="nm">${esc(p.building)}　${esc(p.room)}</span><div class="sm">${esc(p.id)}</div></td>
+    <td class="sm">${esc(Store.company(p.companyId).name)}</td>
+    <td class="sm">${esc(p.address)}</td><td>${esc(p.layout)}</td><td>${yen(p.rent)}</td>
+    <td>${badge(p.status)}</td><td class="sm">${esc(p.updated)}</td>
+    <td class="act">
+      <a class="btn-s sub" href="property.html?id=${encodeURIComponent(p.id)}" target="_blank">見る</a>
+      ${p.status==="published" ? `<button class="btn-s gray" onclick="setS('${p.id}','closed')">募集終了</button>`
+                               : `<button class="btn-s" onclick="setS('${p.id}','published')">公開する</button>`}
+    </td></tr>`).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:40px">該当する物件がありません。</td></tr>`;
+
+  const rq = Store.requests();
+  $("req-list").innerHTML = rq.length ? rq.map(r=>`
+    <div class="panel" style="margin-bottom:14px;border-top-color:var(--green)">
+      <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">
+        <b>${esc(r.companyName || Store.company(r.companyId).name)}</b>
+        <span class="sm" style="color:var(--muted);font-size:13px">受付 ${esc(r.created)}　${esc(r.id)}</span>
+        <span class="badge ${r.status==="掲載済"?"published":"pending"}" style="margin-left:auto">${esc(r.status)}</span>
+      </div>
+      <p style="white-space:pre-wrap;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:14px">${esc(r.body)}</p>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:6px">添付：${(r.files||[]).map(esc).join("、")}</div>
+      <div class="act">
+        <button class="btn-s" onclick="Store.setRequestStatus('${r.id}','掲載済');render();toast('掲載済にしました')">登録して掲載済にする</button>
+        <button class="btn-s gray" onclick="toast('モックのため電話はかけません')">電話で確認する</button>
+      </div>
+    </div>`).join("") : `<div class="empty">おまかせ依頼はまだありません。</div>`;
+
+  $("co-rows").innerHTML = Store.companies().filter(c=>c.id!=="office").map(c=>`<tr>
+    <td class="nm">${esc(c.name)}</td><td class="sm">${esc(c.type)}</td><td class="sm">${esc(c.person)}</td>
+    <td class="sm">${esc(c.tel)}</td><td class="sm"><code>${esc(c.login)}</code></td>
+    <td>${Store.byCompany(c.id).length} 件</td></tr>`).join("");
+}
+function setS(id,s){ Store.setStatus(id,s); render(); toast(s==="published"?"公開しました":s==="closed"?"募集終了にしました":"差し戻しました"); }
+["flt","fco"].forEach(i=>$(i).addEventListener("change",render));
+$("kw").addEventListener("input",render);
+render();
+</script>
+</body></html>

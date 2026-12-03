@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理画面｜すまいポータル 楓</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="mock-bar">これは <b>デモ（モック）</b> です。登録した内容はこのブラウザにだけ保存されます。</div>
+  <div class="admin-head">
+    <div class="inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.2 8.3 4.4-2.1-1.4 6.6 7.3-1.6-4.3 5.6 5.8 2.6-6.4 3.3 3.6 5.3-7.3-.9.6 6.4-5.1-3.6-1.4 8.1-1.4-8.1-5.1 3.6.6-6.4-7.3.9 3.6-5.3L7 24.4l5.8-2.6-4.3-5.6 7.3 1.6-1.4-6.6 4.4 2.1z" fill="#b24a2e"/><path d="M23.3 30h1.4v14h-1.4z" fill="#8d3721"/></svg>
+        <span class="tx"><b>すまいポータル 楓</b><span>管理会社さま 管理画面</span></span>
+      </a>
+      <div class="right">
+        <div class="who" style="text-align:right"><b id="who-name">—</b><span id="who-type"></span></div>
+        <a class="btn-s sub" href="index.html" target="_blank">公開サイトを見る</a>
+        <button class="btn-s gray" onclick="Auth.logout();location.href='login.html'">ログアウト</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="kpis">
+      <div class="kpi"><span>公開中</span><b id="k-pub">0</b></div>
+      <div class="kpi"><span>承認待ち</span><b id="k-pend">0</b></div>
+      <div class="kpi"><span>下書き</span><b id="k-draft">0</b></div>
+      <div class="kpi"><span>募集終了</span><b id="k-closed">0</b></div>
+    </div>
+
+    <div class="tabs">
+      <button class="on" data-t="list">物件の管理</button>
+      <button data-t="new">新しく登録する</button>
+      <button data-t="marunage">入力をおまかせする</button>
+      <button data-t="account">アカウント情報</button>
+    </div>
+
+    <!-- 物件の管理 -->
+    <div class="tabpane on" id="t-list">
+      <div class="toolbar">
+        <select id="flt" style="height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px">
+          <option value="">すべての状態</option>
+          <option value="published">公開中</option><option value="pending">承認待ち</option>
+          <option value="draft">下書き</option><option value="closed">募集終了</option>
+        </select>
+        <input type="text" id="kw" placeholder="物件名で絞り込み" style="height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;min-width:220px">
+        <span class="sp"></span>
+        <button class="btn-s" onclick="openTab('new')">＋ 新しく登録する</button>
+      </div>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>物件名・号室</th><th>所在地</th><th>間取り / 面積</th><th>家賃</th><th>状態</th><th>更新日</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+
+    <!-- 新規登録 -->
+    <div class="tabpane" id="t-new">
+      <div class="inline-note">
+        <b>かんたん登録</b>：<span class="req">必須</span>の付いた項目だけ入れて「保存」すれば登録できます。写真や細かい条件はあとから追加できます。<br>
+        保存すると事務局の確認（承認）に回り、承認されると公開サイトに表示されます。
+      </div>
+      <form class="form-grid" id="form">
+        <input type="hidden" id="f-id">
+        <h3>基本情報</h3>
+        <div><label>物件名<span class="req">必須</span></label><input type="text" id="f-building" placeholder="○○ハイツ"></div>
+        <div><label>部屋番号<span class="req">必須</span></label><input type="text" id="f-room" placeholder="203"></div>
+        <div class="full"><label>住所<span class="req">必須</span></label><input type="text" id="f-address" placeholder="東京都練馬区豊玉北5丁目12-3"></div>
+        <div><label>市区町村<span class="req">必須</span></label><input type="text" id="f-city" placeholder="練馬区"></div>
+        <div><label>最寄駅・徒歩分（1行ずつ）</label><input type="text" id="f-stations" placeholder="西武池袋線 練馬駅 徒歩7分"></div>
+
+        <h3>お部屋の条件</h3>
+        <div><label>間取り<span class="req">必須</span></label>
+          <select id="f-layout"><option>1R</option><option>1K</option><option>1DK</option><option selected>1LDK</option><option>2K</option><option>2DK</option><option>2LDK</option><option>3DK</option><option>3LDK</option></select></div>
+        <div><label>専有面積（㎡）<span class="req">必須</span></label><input type="number" id="f-area" step="0.1" placeholder="30.5"></div>
+        <div><label>所在階 / 階建</label><input type="text" id="f-floor" placeholder="2階 / 3階建"></div>
+        <div><label>構造</label><select id="f-structure"><option>RC造</option><option>鉄骨造</option><option>木造</option><option>SRC造</option></select></div>
+        <div><label>築年月</label><input type="text" id="f-built" placeholder="1998年4月"></div>
+        <div><label>入居可能時期</label><select id="f-movein"><option>即可</option><option>相談</option><option>1ヶ月以内</option><option>日付指定あり</option></select></div>
+
+        <h3>お金のこと</h3>
+        <div><label>家賃（円）<span class="req">必須</span></label><input type="number" id="f-rent" placeholder="76000"></div>
+        <div><label>管理費・共益費（円）</label><input type="number" id="f-admin" placeholder="3000"></div>
+        <div><label>敷金</label><select id="f-deposit"><option>なし</option><option>1ヶ月</option><option>2ヶ月</option></select></div>
+        <div><label>礼金</label><select id="f-key"><option>なし</option><option>1ヶ月</option><option>2ヶ月</option></select></div>
+
+        <h3>高齢の方の受け入れ（楓ポータルの特徴）</h3>
+        <div><label>高齢の方の入居<span class="req">必須</span></label>
+          <select id="f-elderly"><option value="可">可</option><option value="要相談">要相談</option><option value="不可">不可</option></select></div>
+        <div><label>連帯保証人</label>
+          <select id="f-guarantor"><option>不要（保証会社利用）</option><option>連帯保証人なしでも相談可</option><option>必要</option></select></div>
+        <div class="full"><label>設備・バリアフリー</label>
+          <div class="chips" style="display:flex">
+            <label class="chip"><input type="checkbox" class="bf" value="段差なし">段差なし</label>
+            <label class="chip"><input type="checkbox" class="bf" value="エレベーター">エレベーター</label>
+            <label class="chip"><input type="checkbox" class="bf" value="手すり">手すり</label>
+            <label class="chip"><input type="checkbox" class="bf" value="浴室乾燥">浴室乾燥</label>
+            <label class="chip"><input type="checkbox" id="f-watch">見守りサービス付き</label>
+          </div></div>
+        <div class="full"><label>備考・PRしたいこと</label><textarea id="f-note" placeholder="1階・段差なし。室内に手すりを設置済み。"></textarea></div>
+
+        <h3>写真（任意・なくても登録できます）</h3>
+        <div class="full">
+          <div class="dropzone" id="drop">クリックして写真を選ぶ（複数可）／ここにドラッグしても入ります</div>
+          <input type="file" id="f-images" accept="image/*" multiple hidden>
+          <div class="previews" id="previews"></div>
+        </div>
+      </form>
+      <div class="form-actions">
+        <button class="btn-s" onclick="save('pending')">保存して承認に出す</button>
+        <button class="btn-s sub" onclick="save('draft')">下書きとして保存</button>
+        <button class="btn-s gray" onclick="resetForm();openTab('list')">キャンセル</button>
+        <span id="editing" style="font-size:13px;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <!-- 丸投げ -->
+    <div class="tabpane" id="t-marunage">
+      <div class="inline-note">入力がめんどうなときは、ここに募集条件を貼り付けて送るだけでOKです。<b>事務局がかわりに入力して掲載</b>します。</div>
+      <div class="form-grid">
+        <div class="full"><label>物件情報<span class="req">必須</span></label>
+          <textarea id="mn-body" style="min-height:160px" placeholder="例）○○ハイツ203号室、練馬区豊玉北5-12-3、1DK・30㎡、家賃7.6万円＋共益費3千円、敷礼なし、即入居可。高齢の方OK。"></textarea>
+          <div class="hint">メールの転送、募集図面の文面、箇条書き、どんな形でもかまいません。</div></div>
+        <div class="full"><label>募集図面など（任意）</label><input type="file" id="mn-file" multiple></div>
+      </div>
+      <div class="form-actions"><button class="btn-s" id="mn-send">この内容で事務局に送る</button></div>
+      <h3 style="margin-top:34px;font-size:16px;color:var(--strong)">これまでに送った依頼</h3>
+      <div class="table-scroll" style="margin-top:10px"><table class="data">
+        <thead><tr><th>受付日</th><th>内容</th><th>添付</th><th>状態</th></tr></thead><tbody id="mn-rows"></tbody></table></div>
+    </div>
+
+    <!-- アカウント -->
+    <div class="tabpane" id="t-account">
+      <div class="form-grid">
+        <div><label>会社名・お名前</label><input type="text" id="a-name" readonly></div>
+        <div><label>区分</label><input type="text" id="a-type" readonly></div>
+        <div><label>ご担当者</label><input type="text" id="a-person" readonly></div>
+        <div><label>ご連絡先</label><input type="text" id="a-tel" readonly></div>
+        <div><label>ログインID</label><input type="text" id="a-login" readonly></div>
+        <div><label>パスワード</label><input type="text" value="********" readonly></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-s sub" onclick="toast('モックのため変更できません')">内容の変更を依頼する</button>
+        <button class="btn-s danger" onclick="if(confirm('デモ用のデータを最初の状態に戻します。よろしいですか？')){Store.reset();location.href='login.html';}">デモデータを初期化</button>
+      </div>
+    </div>
+  </main>
+
+<script src="data/seed.js"></script>
+<script src="assets/app.js?v=1"></script>
+<script>
+const me = Auth.require();
+if(me && me.type==="事務局") location.href="office.html";
+const meFull = Store.company(me.id);
+document.getElementById("who-name").textContent = me.name;
+document.getElementById("who-type").textContent = me.type + "アカウント";
+["name","type","person","tel","login"].forEach(k=>{ const el=document.getElementById("a-"+k); if(el) el.value = meFull[k]||""; });
+
+/* タブ */
+function openTab(t){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.t===t));
+  document.querySelectorAll(".tabpane").forEach(p=>p.classList.toggle("on", p.id==="t-"+t));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.t)));
+
+/* 一覧 */
+function render(){
+  const list = Store.byCompany(me.id);
+  const c = s => list.filter(p=>p.status===s).length;
+  const $=i=>document.getElementById(i);
+  $("k-pub").textContent=c("published"); $("k-pend").textContent=c("pending"); $("k-draft").textContent=c("draft"); $("k-closed").textContent=c("closed");
+  const f = $("flt").value, q = $("kw").value.trim();
+  const view = list.filter(p=>(!f||p.status===f) && (!q||(p.building+p.room).includes(q)));
+  $("rows").innerHTML = view.length ? view.map(p=>`<tr>
+    <td><span class="nm">${esc(p.building)}　${esc(p.room)}</span><div class="sm">${esc(p.id)}</div></td>
+    <td class="sm">${esc(p.address)}</td>
+    <td>${esc(p.layout)}<div class="sm">${p.area}㎡</div></td>
+    <td>${yen(p.rent)}<div class="sm">+${yen(p.admin_fee)}</div></td>
+    <td>${badge(p.status)}</td>
+    <td class="sm">${esc(p.updated)}</td>
+    <td class="act">
+      <button class="btn-s sub" onclick="edit('${p.id}')">編集</button>
+      ${p.status==="published"
+        ? `<button class="btn-s gray" onclick="setS('${p.id}','closed')">募集終了</button>`
+        : `<button class="btn-s gray" onclick="setS('${p.id}','pending')">公開を申請</button>`}
+      <button class="btn-s danger" onclick="del('${p.id}')">削除</button>
+    </td></tr>`).join("")
+    : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px">該当する物件がありません。</td></tr>`;
+  const rq = Store.requests().filter(r=>r.companyId===me.id || r.companyName===me.name);
+  $("mn-rows").innerHTML = rq.length ? rq.map(r=>`<tr><td class="sm">${esc(r.created)}</td><td class="sm">${esc(r.body).slice(0,70)}…</td><td class="sm">${(r.files||[]).map(esc).join("、")}</td><td><span class="badge ${r.status==="掲載済"?"published":"pending"}">${esc(r.status)}</span></td></tr>`).join("")
+    : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:30px">まだ依頼はありません。</td></tr>`;
+}
+document.getElementById("flt").addEventListener("change",render);
+document.getElementById("kw").addEventListener("input",render);
+function setS(id,s){ Store.setStatus(id,s); render(); toast(s==="closed"?"募集終了にしました":"事務局に公開申請しました"); }
+function del(id){ const p=Store.get(id); if(confirm(`「${p.building} ${p.room}」を削除します。よろしいですか？`)){ Store.remove(id); render(); toast("削除しました"); } }
+
+/* 写真 */
+let images = [];
+const drop=document.getElementById("drop"), previews=document.getElementById("previews");
+drop.addEventListener("click",()=>document.getElementById("f-images").click());
+drop.addEventListener("dragover",e=>{e.preventDefault();drop.style.borderColor="var(--maple)";});
+drop.addEventListener("dragleave",()=>drop.style.borderColor="");
+drop.addEventListener("drop",e=>{e.preventDefault();drop.style.borderColor="";addFiles(e.dataTransfer.files);});
+document.getElementById("f-images").addEventListener("change",e=>addFiles(e.target.files));
+function addFiles(fs){
+  [...fs].filter(f=>f.type.startsWith("image/")).forEach(f=>{
+    const r=new FileReader(); r.onload=()=>{ images.push(r.result); drawPv(); }; r.readAsDataURL(f);
+  });
+}
+function drawPv(){
+  previews.innerHTML = images.map((s,i)=>`<div class="pv"><img src="${s}"><button type="button" onclick="images.splice(${i},1);drawPv()">×</button></div>`).join("");
+}
+
+/* 保存 */
+function val(id){ return document.getElementById(id).value.trim(); }
+function save(status){
+  const req = {"f-building":"物件名","f-room":"部屋番号","f-address":"住所","f-city":"市区町村","f-area":"専有面積","f-rent":"家賃"};
+  for(const k in req){ if(!val(k)){ toast(req[k]+"を入力してください"); document.getElementById(k).focus(); openTab("new"); return; } }
+  const id = val("f-id") || Store.newId();
+  const st = (document.getElementById("f-stations").value||"").split(/\n|、|,/).map(s=>s.trim()).filter(Boolean);
+  const walk = (st[0]||"").match(/徒歩(\d+)/);
+  Store.upsert({
+    id, companyId: me.id,
+    building: val("f-building"), room: val("f-room"), address: val("f-address"), city: val("f-city"),
+    stations: st, walk: walk?+walk[1]:99,
+    layout: val("f-layout"), area: +val("f-area"), built: val("f-built"), floor: val("f-floor"), structure: val("f-structure"),
+    rent: +val("f-rent"), admin_fee: +val("f-admin")||0, deposit: val("f-deposit"), key_money: val("f-key"), move_in: val("f-movein"),
+    elderly: val("f-elderly"), watch: document.getElementById("f-watch").checked,
+    barrier: [...document.querySelectorAll(".bf:checked")].map(c=>c.value),
+    guarantor: val("f-guarantor"), note: val("f-note"),
+    images: images.slice(), status, updated: today()
+  });
+  resetForm(); render(); openTab("list");
+  toast(status==="draft" ? "下書きとして保存しました" : "保存しました。事務局の承認後に公開されます");
+}
+function edit(id){
+  const p = Store.get(id); if(!p) return;
+  const set=(k,v)=>document.getElementById(k).value = v==null?"":v;
+  set("f-id",p.id); set("f-building",p.building); set("f-room",p.room); set("f-address",p.address); set("f-city",p.city);
+  set("f-stations",(p.stations||[]).join("\n")); set("f-layout",p.layout); set("f-area",p.area); set("f-built",p.built);
+  set("f-floor",p.floor); set("f-structure",p.structure); set("f-rent",p.rent); set("f-admin",p.admin_fee);
+  set("f-deposit",p.deposit); set("f-key",p.key_money); set("f-movein",p.move_in); set("f-elderly",p.elderly);
+  set("f-guarantor",p.guarantor); set("f-note",p.note);
+  document.getElementById("f-watch").checked = !!p.watch;
+  document.querySelectorAll(".bf").forEach(c=>{ c.checked=(p.barrier||[]).includes(c.value); c.closest(".chip").classList.toggle("on",c.checked); });
+  images = (p.images||[]).slice(); drawPv();
+  document.getElementById("editing").textContent = `編集中：${p.building} ${p.room}（${p.id}）`;
+  openTab("new");
+}
+function resetForm(){
+  document.getElementById("form").reset();
+  document.getElementById("f-id").value=""; images=[]; drawPv();
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  document.getElementById("editing").textContent="";
+}
+document.querySelectorAll(".chips input").forEach(c=>c.addEventListener("change",()=>c.closest(".chip").classList.toggle("on",c.checked)));
+
+/* 丸投げ送信 */
+document.getElementById("mn-send").addEventListener("click",()=>{
+  const body = document.getElementById("mn-body").value.trim();
+  if(!body){ toast("物件情報を入力してください"); return; }
+  const files=[...(document.getElementById("mn-file").files||[])].map(f=>f.name);
+  Store.addRequest({id:"R-"+String(Date.now()).slice(-4), companyId:me.id, companyName:me.name, created:today(), status:"未対応", body, files:files.length?files:["（添付なし）"]});
+  document.getElementById("mn-body").value="";
+  render(); toast("事務局に送りました");
+});
+
+render();
+</script>
+</body></html>
