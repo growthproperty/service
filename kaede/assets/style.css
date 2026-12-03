@@ -44,6 +44,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-ghost{border:2px solid var(--green-acc);color:var(--green);padding:9px 22px;border-radius:999px;font-size:14px;font-weight:700;background:#fff}
 .btn-ghost:hover{background:var(--green-wash)}
 
+/* ---------- icons ---------- */
+.ic{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
+.ic-lg{width:52px;height:52px;color:var(--green-acc)}
+.feature{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 0}
+.feature .f{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:30px 28px;text-align:center}
+.feature .f h3{font-size:17.5px;color:var(--green-dark);font-weight:700;margin-top:14px}
+.feature .f p{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:left}
+.panel .ph-ico{display:flex;align-items:center;gap:12px}
+.panel .ph-ico .ic-lg{width:40px;height:40px}
+.tag .ic{width:.95em;height:.95em;vertical-align:-.14em;margin-right:3px}
+@media(max-width:900px){.feature{grid-template-columns:1fr}}
+
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#fff 0%,#f3f9f3 55%,var(--cream) 100%);padding:64px 20px 56px;text-align:center}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(168,201,156,.22)}

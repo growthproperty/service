@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
   <div class="mock-bar">これは <b>デモ（モック）</b> です。事務局が使う画面のイメージです。</div>
@@ -78,8 +78,9 @@
     </div>
   </main>
 
+<script src="assets/icons.js?v=1"></script>
 <script src="data/seed.js"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/app.js?v=3"></script>
 <script>
 const me = Auth.require();
 if(me && me.type!=="事務局") location.href="admin.html";

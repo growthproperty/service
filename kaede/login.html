@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
   <div class="mock-bar">これは <b>デモ（モック）</b> です。掲載内容・会社名はすべてサンプルで、実在の募集ではありません。</div>
@@ -48,7 +48,7 @@
 
     <div class="twocol" id="apply">
       <div class="panel">
-        <h2>アカウントのお申し込み</h2>
+        <div class="ph-ico"><svg class="ic ic-lg"><use href="#ic-key"></use></svg><h2>アカウントのお申し込み</h2></div>
         <p>会社名・ご担当者名・ご連絡先をお送りください。事務局からIDとパスワードをご連絡します（通常2営業日以内／無料）。</p>
         <div class="field"><label>会社名・お名前<span class="req">必須</span></label><input type="text" id="ap-name" placeholder="株式会社○○／○○ 太郎"></div>
         <div class="field"><label>ご連絡先（電話またはメール）<span class="req">必須</span></label><input type="text" id="ap-tel" placeholder="03-0000-0000 / mail@example.com"></div>
@@ -56,7 +56,7 @@
         <button class="btn-main" type="button" onclick="toast('モックのため送信は行いません')">申し込む</button>
       </div>
       <div class="panel green" id="marunage">
-        <h2>物件情報を送るだけ（丸投げ受付）</h2>
+        <div class="ph-ico"><svg class="ic ic-lg"><use href="#ic-mail"></use></svg><h2>物件情報を送るだけ（丸投げ受付）</h2></div>
         <p>ログインせずに、募集条件をそのまま貼り付けて送れます。事務局がかわりに入力して掲載します。</p>
         <div class="field"><label>会社名・お名前<span class="req">必須</span></label><input type="text" id="mn-name" placeholder="株式会社○○／○○ 太郎"></div>
         <div class="field"><label>物件情報<span class="req">必須</span></label>
@@ -86,8 +86,9 @@
     </div>
     <p class="copy">&copy; 高齢者賃貸住宅普及支援機構 すまいポータル（デモ）</p>
   </footer>
+<script src="assets/icons.js?v=1"></script>
 <script src="data/seed.js"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/app.js?v=3"></script>
 <script>
 initHeader();
 function fill(id){ document.getElementById("u").value=id; document.getElementById("p").value="demo"; }

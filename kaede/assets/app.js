@@ -57,6 +57,8 @@ function toast(msg){
   t.textContent = msg; t.classList.add("on");
   clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("on"), 2200);
 }
+const TAG_ICON = {"段差なし":"flat","エレベーター":"elevator","手すり":"rail","浴室乾燥":"shield"};
+function tagIco(n){ return n ? `<svg class="ic"><use href="#ic-${n}"></use></svg>` : ""; }
 function badge(s){ return `<span class="badge ${s}">${STATUS_LABEL[s]||s}</span>`; }
 
 /* ===== 公開側：物件一覧 ===== */
@@ -105,12 +107,12 @@ function initList(){
   function card(r){
     const img = (r.images&&r.images[0])
       ? `<img src="${r.images[0]}" alt="">`
-      : `<div class="noimg"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>写真は準備中です</div>`;
+      : `<div class="noimg"><svg class="ic" style="width:40px;height:40px"><use href="#ic-house"></use></svg>写真は準備中です</div>`;
     const tags = [];
-    if(r.elderly==="可") tags.push(`<span class="tag g">高齢の方 相談可</span>`);
+    if(r.elderly==="可") tags.push(`<span class="tag g">${tagIco("elder")}高齢の方 相談可</span>`);
     if(r.elderly==="要相談") tags.push(`<span class="tag">年齢 要相談</span>`);
-    if(r.watch) tags.push(`<span class="tag">見守り付き</span>`);
-    (r.barrier||[]).forEach(b=>tags.push(`<span class="tag">${esc(b)}</span>`));
+    if(r.watch) tags.push(`<span class="tag">${tagIco("shield")}見守り付き</span>`);
+    (r.barrier||[]).forEach(b=>tags.push(`<span class="tag">${tagIco(TAG_ICON[b])}${esc(b)}</span>`));
     if(/連帯保証人なし/.test(r.guarantor||"")) tags.push(`<span class="tag g">保証人なし相談可</span>`);
     return `<a class="card" href="property.html?id=${encodeURIComponent(r.id)}">
       <div class="ph">${img}</div>
@@ -147,9 +149,9 @@ function initDetail(){
     : `<span>写真は準備中です</span>`;
   const thumbs = imgs.map((s,i)=>`<img src="${s}" class="${i?"":"on"}" onclick="document.getElementById('mainimg').src=this.src;[...this.parentNode.children].forEach(x=>x.classList.remove('on'));this.classList.add('on')">`).join("");
   const tags = [];
-  if(r.elderly==="可") tags.push(`<span class="tag g">高齢の方 相談可</span>`);
-  if(r.watch) tags.push(`<span class="tag">見守りサービス付き</span>`);
-  (r.barrier||[]).forEach(b=>tags.push(`<span class="tag">${esc(b)}</span>`));
+  if(r.elderly==="可") tags.push(`<span class="tag g">${tagIco("elder")}高齢の方 相談可</span>`);
+  if(r.watch) tags.push(`<span class="tag">${tagIco("shield")}見守りサービス付き</span>`);
+  (r.barrier||[]).forEach(b=>tags.push(`<span class="tag">${tagIco(TAG_ICON[b])}${esc(b)}</span>`));
 
   root.innerHTML = `
     <div class="gallery">

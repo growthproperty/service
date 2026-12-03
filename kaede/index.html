@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
   <div class="mock-bar">これは <b>デモ（モック）</b> です。掲載内容・会社名はすべてサンプルで、実在の募集ではありません。</div>
@@ -68,6 +68,31 @@
 
     <div class="cards" id="cards"></div>
 
+    <section style="margin:56px 0 10px">
+      <div class="sec-head">
+        <span class="eyebrow">WHAT WE DO</span>
+        <h2>このポータルでできること</h2>
+        <p>お部屋を探す方にも、お部屋を貸す方にも、入口をひとつに。</p>
+      </div>
+      <div class="feature" style="margin-top:28px">
+        <div class="f">
+          <svg class="ic ic-lg"><use href="#ic-search-home"></use></svg>
+          <h3>お部屋をさがす</h3>
+          <p>高齢の方の入居に前向きな管理会社・大家さんのお部屋だけを掲載しています。会員登録もログインも不要で、どなたでもご覧いただけます。</p>
+        </div>
+        <div class="f">
+          <svg class="ic ic-lg"><use href="#ic-talk"></use></svg>
+          <h3>相談する</h3>
+          <p>「すまい相談窓口かえで」の相談員が、お部屋選びから内見・お申し込みまで無料でお手伝いします。ご家族やケアマネジャーさまからのご相談も歓迎します。</p>
+        </div>
+        <div class="f">
+          <svg class="ic ic-lg"><use href="#ic-register"></use></svg>
+          <h3>物件を載せる</h3>
+          <p>管理会社・大家さんは専用アカウントで物件を登録できます。入力がご負担なら、情報を送っていただくだけで事務局が代わりに掲載します。</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div class="sec-cream" style="padding:56px 0 60px;margin-top:20px" id="for-company">
@@ -79,7 +104,7 @@
       </div>
     <section class="twocol">
       <div class="panel">
-        <h2>ご自身で登録する</h2>
+        <div class="ph-ico"><svg class="ic ic-lg"><use href="#ic-key"></use></svg><h2>ご自身で登録する</h2></div>
         <p>専用のアカウントを発行します。ログインして、お部屋の情報をご自身で登録・修正していただけます。掲載は無料です。</p>
         <ul>
           <li>物件名・住所・間取り・家賃などの基本情報を入力</li>
@@ -93,7 +118,7 @@
         </div>
       </div>
       <div class="panel green">
-        <h2>入力をおまかせする（丸投げ受付）</h2>
+        <div class="ph-ico"><svg class="ic ic-lg"><use href="#ic-handover"></use></svg><h2>入力をおまかせする（丸投げ受付）</h2></div>
         <p>募集図面やメールの文面をそのまま送っていただければ、<b>事務局がかわりに入力して掲載</b>します。ログインも不要です。</p>
         <ul>
           <li>FAX・メール・この画面のフォームのどれでもOK</li>
@@ -137,7 +162,8 @@
     </div>
     <p class="copy">&copy; 高齢者賃貸住宅普及支援機構 すまいポータル（デモ）</p>
   </footer>
+<script src="assets/icons.js?v=1"></script>
 <script src="data/seed.js"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/app.js?v=3"></script>
 <script>initHeader();initList();</script>
 </body></html>
