@@ -140,7 +140,7 @@ function initDetail(){
   const r = Store.get(qs("id"));
   const root = document.getElementById("detail");
   if(!r){ root.innerHTML = `<div class="empty">お探しの物件は見つかりませんでした。<br><a href="index.html" style="color:var(--maple);text-decoration:underline">物件一覧へ戻る</a></div>`; return; }
-  document.title = `${r.building} ${r.room}｜NPO法人 楓 すまいポータル`;
+  document.title = `${r.building} ${r.room}｜すまいポータル`;
   const imgs = r.images||[];
   const main = imgs.length
     ? `<img id="mainimg" src="${imgs[0]}" alt="">`
@@ -184,7 +184,7 @@ function initDetail(){
         <div class="sub">敷金 ${esc(r.deposit)}　礼金 ${esc(r.key_money)}</div>
       </div>
       <div class="cta">
-        <p>このお部屋について、当機構の相談員がお話をうかがいます。<br>ご本人・ご家族・ケアマネジャーさま、どなたからでも。</p>
+        <p>このお部屋について、「すまい相談窓口かえで」の相談員がお話をうかがいます。<br>ご本人・ご家族・ケアマネジャーさま、どなたからでも。</p>
         <a class="btn" href="#" onclick="toast('モックのため送信は行いません');return false;">このお部屋を相談する</a>
         <p style="margin-top:10px;font-size:12.5px">お電話：03-0000-0000（平日 9:00〜17:00）</p>
       </div>

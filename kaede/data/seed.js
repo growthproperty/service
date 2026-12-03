@@ -4,7 +4,7 @@ window.KAEDE_SEED = {
     { id:"c-001", name:"株式会社グロースプロパティ",   login:"growth",  pass:"demo", type:"管理会社", tel:"03-0000-0001", person:"諌山" },
     { id:"c-002", name:"さくら不動産管理株式会社",     login:"sakura",  pass:"demo", type:"管理会社", tel:"03-0000-0002", person:"山田" },
     { id:"c-003", name:"中村（個人オーナー）",         login:"owner",   pass:"demo", type:"オーナー", tel:"090-0000-0003", person:"中村" },
-    { id:"office", name:"NPO法人 楓 事務局",           login:"kaede",   pass:"demo", type:"事務局",   tel:"03-0000-0000", person:"事務局" }
+    { id:"office", name:"高齢者賃貸住宅普及支援機構 事務局",           login:"kaede",   pass:"demo", type:"事務局",   tel:"03-0000-0000", person:"事務局" }
   ],
   properties: [
     { id:"P-0001", companyId:"c-001", building:"レジディア大塚", room:"405", city:"豊島区",
