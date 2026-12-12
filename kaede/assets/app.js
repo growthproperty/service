@@ -219,6 +219,6 @@ function initHeader(){
   const el = document.getElementById("hdr-login");
   if(!el) return;
   if(u){
-    el.outerHTML = `<a class="btn-login" href="${u.type==="事務局"?"office.html":"admin.html"}">管理画面（${esc(u.name)}）</a>`;
+    el.outerHTML = `<a class="btn-login" href="${u.type==="事務局"?"office.html":"admin.html"}">管理画面へ</a>`;
   }
 }
