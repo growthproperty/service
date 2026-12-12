@@ -254,3 +254,7 @@ table.data td.act button,table.data td.act a{margin-left:6px}
   .hero h1{font-size:23px}
   .table-scroll{overflow-x:auto}
 }
+
+.more-wrap{text-align:center;margin:26px 0 4px}
+.more-wrap .btn-ghost{display:inline-block;cursor:pointer;font-family:inherit}
+.more-end{color:var(--muted);font-size:13px;margin:4px 0}

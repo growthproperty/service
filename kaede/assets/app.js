@@ -5,7 +5,11 @@ const Store = {
   load(){
     let d = null;
     try { d = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
-    if(!d || !d.properties){ d = JSON.parse(JSON.stringify(window.KAEDE_SEED)); this.save(d); }
+    const SEED = window.KAEDE_SEED;
+    if(!SEED){ return (d && d.properties) ? d : {companies:[],properties:[],requests:[]}; }
+    if(!d || !d.properties || (d.version||0) < (SEED.version||0)){
+      d = JSON.parse(JSON.stringify(SEED)); this.save(d);
+    }
     return d;
   },
   save(d){ localStorage.setItem(KEY, JSON.stringify(d)); },
@@ -100,9 +104,21 @@ function initList(){
     if(s==="new")       list.sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
 
     document.getElementById("count").textContent = list.length;
-    document.getElementById("cards").innerHTML = list.length
-      ? list.map(card).join("")
+    current = list; shown = PAGE; draw();
+  }
+  const PAGE = 24; let current = [], shown = PAGE;
+  function draw(){
+    document.getElementById("cards").innerHTML = current.length
+      ? current.slice(0, shown).map(card).join("")
       : `<div class="empty">条件に合うお部屋が見つかりませんでした。<br>条件を広げてお試しください。</div>`;
+    const wrap = document.getElementById("more-wrap");
+    if(!wrap) return;
+    const rest = current.length - shown;
+    wrap.innerHTML = rest > 0
+      ? `<button class="btn-ghost" type="button" id="more-btn">さらに表示する（残り${rest}件）</button>`
+      : (current.length > PAGE ? `<p class="more-end">${current.length}件すべてを表示しました</p>` : "");
+    const b = document.getElementById("more-btn");
+    if(b) b.onclick = () => { shown += PAGE; draw(); };
   }
   function card(r){
     const img = (r.images&&r.images[0])
