@@ -242,7 +242,9 @@ table.data td.act button,table.data td.act a{margin-left:6px}
   .filters{grid-template-columns:repeat(2,1fr)}
   .detail,.twocol,.form-grid{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .site-nav a{display:none}
+  .site-nav a:not(.btn-login){display:none}
+  .site-nav{gap:0}
+  .btn-login{padding:9px 16px;font-size:13px}
   .hero h1{font-size:27px}
 }
 @media(max-width:600px){
